@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>위원GO · 평가위원 모집 공고와 제안서 평가위원 신청서 자동작성</title>
+<meta name="description" content="제안서 평가위원 등 평가위원 모집 공고를 기관 게시판 340여 곳에서 모아 보여 주고, 신청서와 지원 메일을 자동으로 작성하는 무료 Windows 프로그램입니다.">
+<link rel="canonical" href="https://shinga93.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="위원GO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://shinga93.github.io/">
+<meta property="og:title" content="위원GO · 평가위원 모집 공고와 제안서 평가위원 신청서 자동작성">
+<meta property="og:description" content="제안서 평가위원 등 평가위원 모집 공고를 기관 게시판 340여 곳에서 모아 보여 주고, 신청서와 지원 메일을 자동으로 작성하는 무료 Windows 프로그램입니다.">
+<meta property="og:image" content="https://shinga93.github.io/img/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "위원GO", "alternateName": "평가위원 지원 자동화 프로그램", "url": "https://shinga93.github.io/", "inLanguage": "ko"}, {"@type": "SoftwareApplication", "name": "위원GO", "description": "제안서 평가위원 등 평가위원 모집 공고를 기관 게시판 340여 곳에서 모아 보여 주고, 신청서와 지원 메일을 자동으로 작성하는 무료 Windows 프로그램입니다.", "url": "https://shinga93.github.io/", "image": "https://shinga93.github.io/img/og.png", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]}</script>
+<style>
+  :root{--ink:#1f2430;--sub:#5b6270;--line:#e4e6eb;--accent:#ff4b4b;--accent-d:#e03a3a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;word-break:keep-all}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 48px;text-align:center;background:linear-gradient(180deg,#fff4f4 0%,#fff 100%)}
+  h1{font-size:clamp(44px,9vw,72px);line-height:1.1;margin:0;letter-spacing:-.03em}
+  .sub{font-size:clamp(14px,2vw,17px);font-weight:600;color:var(--sub);margin:6px 0 26px}
+  .slogan{font-size:clamp(23px,3.8vw,34px);font-weight:700;line-height:1.3;margin:0 0 28px;letter-spacing:-.02em}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px 30px;border-radius:12px;box-shadow:0 6px 18px rgba(255,75,75,.28)}
+  .btn:hover{background:var(--accent-d)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .meta{font-size:13px;color:var(--sub);margin-top:12px}
+  .counts{font-size:12px;color:var(--sub);margin-top:4px;min-height:19px}
+  .feature{padding:72px 0 0}
+  .feature:first-child{padding-top:40px}
+  h2{font-size:clamp(24px,3.6vw,32px);line-height:1.3;letter-spacing:-.02em;margin:0 0 10px;text-align:center}
+  .feature h2 span{color:var(--accent-d);margin-right:.35em}
+  .text{font-size:17px;color:var(--sub);margin:0 auto 30px;max-width:42em;text-align:center}
+  img{display:block;width:100%;height:auto}
+  figure{margin:0 auto}
+  figure img{border:1px solid var(--line);border-radius:6px}
+  .paper{max-width:720px}
+  figcaption{font-size:14px;color:var(--sub);margin-top:8px;text-align:center}
+  .name{font-size:15px;font-weight:700;text-align:center;margin:12px 0 0}
+  .arrow{position:relative;height:4px;background:var(--accent)}
+  .arrow::after{content:"";position:absolute;right:-2px;top:50%;transform:translateY(-50%);border:9px solid transparent;border-left:14px solid var(--accent);border-right:0}
+  .collect{display:grid;grid-template-columns:372px 1fr 500px;align-items:center}
+  .link{padding:0 14px;text-align:center;font-size:14px;font-weight:700}
+  .link .arrow{margin-top:8px}
+  .server{background:#2b3240;border-radius:10px;padding:0 14px 14px;color:#fff}
+  .slot{display:flex;align-items:center;gap:7px;height:44px;font-size:14px;font-weight:700}
+  .slot i{width:8px;height:8px;border-radius:50%;background:#4ade80}
+  .slot i+i{background:#fbbf24}
+  .slot em{margin-left:auto;width:96px;height:10px;background:repeating-linear-gradient(90deg,#596274 0 4px,transparent 4px 9px)}
+  .server .slot+.slot{border-top:1px solid #475063}
+  .server a{display:block;padding-bottom:12px}
+  .server img{border-radius:3px}
+  .screen{border:9px solid #2b3240;border-radius:12px;overflow:hidden}
+  .stand{width:120px;height:24px;margin:0 auto;border-bottom:7px solid #2b3240;background:linear-gradient(#2b3240,#2b3240) center/34px 100% no-repeat}
+  .write{display:grid;grid-template-columns:410px 400px;justify-content:space-between;align-items:start}
+  .from{position:relative}
+  .way{position:absolute;left:100%;width:182px;padding:0 12px;transform:translateY(calc(-100% + 2px));text-align:center;font-size:15px;font-weight:700;line-height:1.35}
+  .way small{display:block;font-size:12.5px;font-weight:400;color:var(--sub);margin-bottom:6px}
+  .way.auto{top:71%}.way.hand{top:95.6%}
+  .plain{border-top:1px solid var(--line);margin-top:64px;padding-top:44px}
+  .card{max-width:500px;margin-top:0}
+  .guide{max-width:680px;margin:20px auto 0}
+  ol{margin:0 0 18px;padding-left:1.4em}
+  ol li{margin-bottom:10px;padding-left:.3em}
+  ol li::marker{color:var(--accent-d);font-weight:700}
+  .again{text-align:center;margin:28px 0 0}
+  footer{margin-top:64px;padding:26px 0 44px;text-align:center;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+  .legal{margin-top:8px}.legal a{color:var(--sub);margin:0 8px}
+  @media (max-width:1010px){
+    .collect,.write{display:block;max-width:520px;margin:0 auto}
+    .link{padding:18px 0 42px}
+    .link .arrow{width:4px;height:34px;margin:8px auto 0}
+    .arrow::after{right:auto;left:50%;top:auto;bottom:-6px;transform:translateX(-50%);border:9px solid transparent;border-top:14px solid var(--accent);border-bottom:0}
+    .ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 0 26px}
+    .way{position:static;width:auto;padding:0;transform:none}
+    .way .arrow{width:4px;height:34px;margin:0 auto}
+  }
+  @media (max-width:640px){.wrap{padding:0 18px}.feature{padding-top:56px}.text{font-size:16px;margin-bottom:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>위원GO</h1>
+    <p class="sub">평가위원 지원 자동화 프로그램</p>
+    <p class="slogan">평가위원 공고 찾기부터<br>지원 메일까지, 클릭 몇 번이면 끝</p>
+    <a class="btn" href="https://github.com/Shinga93/evaluator-app-updates/releases/download/installer/EvaluatorSupport_Setup.exe">⬇ 설치 파일 받기</a>
+    <div class="meta">Windows 10 · 11 PC · 무료 · 약 150MB</div>
+    <div class="counts" id="counts"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="feature">
+    <h2><span>1</span>공고 자동 수집</h2>
+    <p class="text">수집 서버가 매일 기관 게시판 340여 곳에서 공고를 모읍니다. 내 PC에서 따로 수집할 필요 없이, 프로그램을 열면 유형별 개수와 마감 순서로 정리된 목록이 보입니다.</p>
+    <div class="collect">
+      <div>
+        <div class="server">
+          <div class="slot"><i></i><i></i>Python 공고 수집<em></em></div>
+          <a href="img/python.webp"><picture><img src="img/python.webp" alt="파이썬이 기관 게시판을 차례로 수집하는 실행 화면" loading="lazy"></picture></a>
+          <div class="slot"><i></i><i></i><em></em></div>
+        </div>
+        <p class="name">공고 수집 서버</p>
+      </div>
+      <div class="link">공고 목록<div class="arrow"></div></div>
+      <div>
+        <div class="screen"><a href="img/list_user.webp"><picture><img src="img/list_user.webp" alt="유형별 공고 개수와 마감 임박순 공고가 보이는 공고 목록 화면" loading="lazy"></picture></a></div>
+        <div class="stand"></div>
+        <p class="name">사용자 PC</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <h2><span>2</span>공고문 원문 보기</h2>
+    <p class="text">첨부 파일을 따로 내려받지 않아도 공고문을 바로 읽을 수 있습니다. 모집기간, 모집분야, 자격조건처럼 먼저 확인할 부분은 형광펜으로 표시됩니다.</p>
+    <figure class="paper"><a href="img/notice.webp"><picture><img src="img/notice.webp" alt="모집기간과 자격조건에 형광펜이 표시된 공고문 원문. 기관명과 공고명은 모자이크 처리" loading="lazy"></picture></a></figure>
+  </section>
+
+  <section class="feature">
+    <h2><span>3</span>신청서 자동작성</h2>
+    <p class="text">내 프로필을 한 번 입력해 두면 신청서에 인적사항, 학력, 경력, 자격증이 채워집니다. 완성된 한글 파일은 열어서 고칠 수 있습니다.</p>
+    <div class="write">
+      <div class="from">
+        <figure><a href="img/apply.webp"><picture><img src="img/apply.webp" alt="자동작성 시작 버튼과 신청서 수동 업로드가 있는 신청서 자동작성 화면" loading="lazy"></picture></a></figure>
+        <div class="ways">
+          <div class="way auto">자동작성<small>공고의 신청서 양식</small><div class="arrow"></div></div>
+          <div class="way hand">수동 업로드<small>내가 올린 HWPX 양식</small><div class="arrow"></div></div>
+        </div>
+      </div>
+      <figure><a href="img/application.webp"><picture><img src="img/application.webp" alt="예시 인물 김예시의 정보가 채워진 평가위원 등록 신청서" loading="lazy"></picture></a><figcaption>예시 정보로 작성한 신청서</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="feature">
+    <h2><span>4</span>메일 자동작성</h2>
+    <p class="text">제목과 본문이 채워지고 신청서와 증빙서류가 첨부됩니다. 내용을 확인하고 보내기를 누르면 내 메일 계정으로 발송됩니다.</p>
+    <figure><a href="img/mail_form.webp"><picture><source media="(max-width:760px)" srcset="img/mail_form_m.webp"><img src="img/mail_form.webp" alt="제목, 본문, 첨부파일이 채워진 메일 자동작성 화면" loading="lazy"></picture></a><figcaption>예시 정보로 작성한 메일</figcaption></figure>
+  </section>
+
+  <section class="plain">
+    <h2>개인정보</h2>
+    <p class="text">프로필, 신청서, 첨부 서류, 메일 계정은 내 PC에만 저장됩니다. 자차 시간을 계산할 때만 집 주소가 서버로 전송됩니다.</p>
+    <figure class="card"><a href="img/privacy.webp"><picture><img src="img/privacy.webp" alt="내 정보는 내 PC에만 저장됩니다. 개인정보, 각종 첨부 파일, 신청서, 메일 계정이 내 PC로 들어가는 그림" loading="lazy"></picture></a></figure>
+  </section>
+
+  <section class="plain">
+    <h2>설치 방법</h2>
+    <div class="guide">
+      <ol>
+        <li>설치 파일을 받아 실행합니다.</li>
+        <li>‘Windows의 PC 보호’ 창이 뜨면 <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누릅니다. 아직 코드 서명이 없는 프로그램이라서 뜨는 안내입니다.</li>
+        <li>‘내 프로필’ 탭에 내 정보를 입력하고 공고를 고릅니다.</li>
+      </ol>
+      <p>새 버전은 프로그램 안의 업데이트 버튼으로 받습니다.</p>
+    </div>
+    <p class="again"><a class="btn" href="https://github.com/Shinga93/evaluator-app-updates/releases/download/installer/EvaluatorSupport_Setup.exe">⬇ 설치 파일 받기</a></p>
+  </section>
+
+  <section class="plain">
+    <h2>의견 보내기</h2>
+    <p class="text">오류나 바라는 기능은 프로그램 오른쪽 위 <b>개선 요청</b> 탭에서 보낼 수 있습니다.</p>
+  </section>
+</main>
+
+<footer>위원GO · 평가위원 지원 자동화 프로그램<div class="legal"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보 처리방침</a></div></footer>
+<script>
+// 방문 수(브라우저마다 하루 한 번)와 설치 파일 다운로드 수. 못 받으면 그 숫자만 빼고 보여 줍니다.
+(async () => {
+  const today = new Date().toLocaleDateString('sv');
+  let fresh = false;
+  try { fresh = localStorage.getItem('visited') !== today; } catch (e) {}
+  const visits = fetch('https://zbggvqcuvyarkuwvtxfg.supabase.co/rest/v1/rpc/page_visit', {
+    method: 'POST', body: JSON.stringify({fresh}),
+    headers: {'Content-Type': 'application/json', apikey: 'sb_publishable_hz6ALFsvRLDPZZWYHSq3qg_08RgTiEm'}
+  }).then(async r => {
+    if (!r.ok) throw 0;
+    const n = await r.json();
+    try { localStorage.setItem('visited', today); } catch (e) {}
+    return '방문 ' + Number(n).toLocaleString() + '회';
+  }).catch(() => '');
+  const downloads = fetch('https://api.github.com/repos/Shinga93/evaluator-app-updates/releases/tags/installer').then(async r => {
+    if (!r.ok) throw 0;
+    const d = await r.json();
+    const before = Number((/이전 다운로드 (\d+)회/.exec(d.body || '') || [0, 0])[1]);
+    return '다운로드 ' + (before + d.assets.reduce((s, a) => s + a.download_count, 0)).toLocaleString() + '회';
+  }).catch(() => '');
+  document.getElementById('counts').textContent = (await Promise.all([visits, downloads])).filter(Boolean).join(' · ');
+})();
+</script>
+</body>
+</html>
