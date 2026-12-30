@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shinga93.github.io/sitemap.xml
+Sitemap: https://ccwiwon.com/sitemap.xml
